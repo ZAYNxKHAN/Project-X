@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#070A0F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Zayn's Streak Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title glitch" data-text="ZAYN'S STREAK TRACKER">ZAYN'S STREAK TRACKER</h1>
+        </header>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="day-display">
+                <span class="day-label">Day</span>
+                <span class="day-value" id="currentDayDisplay">1</span>
+                <span class="day-separator">of</span>
+                <input type="number" id="totalDaysInput" class="total-days-input" min="1" max="365" value="20" aria-label="Total days">
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-label" id="progressLabel">Progress: 1 / 20 days</div>
+            </div>
+        </section>
+
+        <!-- Score Card Section -->
+        <section class="scorecard-section">
+            <h2 class="section-title">DAILY SCORECARD</h2>
+            
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Tasks rendered by JS -->
+            </div>
+            
+            <div class="total-display">
+                <span>Total Possible: <span id="totalPoints">100</span></span>
+                <span id="totalWarning" class="warning-badge hidden">Total ≠ 100</span>
+            </div>
+
+            <div class="action-buttons">
+                <button id="calculateBtn" class="btn btn-primary">CALCULATE SCORE</button>
+            </div>
+
+            <!-- Score Result -->
+            <div id="scoreResult" class="score-result hidden">
+                <div class="score-value" id="scoreValue"></div>
+                <div id="scoreMessage" class="score-message"></div>
+            </div>
+
+            <!-- Milestone Message -->
+            <div id="milestoneMessage" class="milestone-message hidden"></div>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <footer class="bottom-bar">
+            <button id="resetDailyBtn" class="btn btn-outline">RESET DAILY</button>
+            <button id="nextDayBtn" class="btn btn-primary">NEXT DAY →</button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
